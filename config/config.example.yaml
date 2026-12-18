@@ -12,7 +12,7 @@
 llm:
   # Path to a local GGUF model file served by llama.cpp.
   # See README.md "Download a model" for where to get one.
-  model_path: "models/qwen2.5-7b-instruct-q4_k_m.gguf"
+  model_path: "models/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf"
 
   # llama-server exposes an OpenAI-compatible HTTP API. Keep it bound to
   # 127.0.0.1 only - never 0.0.0.0 - so nothing outside this machine can

@@ -67,18 +67,36 @@ local only.
 
 ### Download a model
 
-Any instruction-tuned GGUF model works. A good default (Apache 2.0
-license, ~4.7 GB quantized):
+The default model is **Phi-4-mini-instruct**, built by Microsoft, trained
+in the US, and released under the **MIT license** - fully open source,
+free for corporate use, no usage-policy strings attached.
 
 ```zsh
 mkdir -p models
-curl -L -o models/qwen2.5-7b-instruct-q4_k_m.gguf \
-  "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf"
+curl -L -o models/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf \
+  "https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf"
 ```
 
-Point `config/config.yaml` -> `llm.model_path` at wherever you put it (the
-default already matches the path above). If you have 32 GB+ RAM, a `14b`
-variant gives noticeably better contextual review.
+This is a ~2.5 GB 4-bit quantization of a 3.8B-parameter model - it runs
+comfortably on 16 GB RAM and needs no GPU. Point `config/config.yaml` ->
+`llm.model_path` at wherever you put it (the default already matches the
+path above).
+
+#### Other local model options
+
+Phi-4-mini is a good default, but any instruction-tuned GGUF model works.
+If you want a different balance of size, quality, or country/company of
+origin:
+
+| Model | Trained by | Size options | License | Notes |
+|---|---|---|---|---|
+| **Phi-4 / Phi-4-mini** (default here) | Microsoft (US) | 3.8B-14B | MIT | Fully open source. Phi-4-mini is the lightest option; the full 14B Phi-4 gives noticeably better contextual review if you have 32 GB+ RAM. |
+| **Mistral Small 3.x / Mistral Nemo** | Mistral AI (France, EU) | 7B-24B | Apache 2.0 | EU-trained and fully permissive. A good choice if EU data sovereignty specifically matters for your organization. |
+| **IBM Granite 3.x** | IBM (US) | 2B-8B | Apache 2.0 | Built for enterprise use (instruction-following, tool use); IBM publishes GGUF builds directly. |
+| Llama 3.x | Meta (US) | 1B-70B | Meta community license | US-trained and widely supported, but **not** OSI-approved open source - it carries Meta's acceptable-use restrictions and a usage-threshold clause. Not recommended given this project's "fully open source, no strings" requirement. |
+
+To switch models, download the GGUF file of your choice and update
+`llm.model_path` (and `llm.context_size` if needed) in `config/config.yaml`.
 
 ## Running it
 
@@ -213,7 +231,7 @@ anny/
 | spaCy + `en_core_web_lg` | NLP / NER | MIT |
 | markitdown | Office/PDF -> Markdown | MIT |
 | gitleaks | Secrets in source code | MIT |
-| Qwen2.5 (model weights) | Local LLM used for review | Apache 2.0 |
+| Phi-4-mini (model weights) | Local LLM used for review | MIT |
 | LuLu (optional) | Outbound-connection firewall | GPL-3.0 |
 
 Everything required to run this tool is open source and free to use in a
