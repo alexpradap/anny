@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# anny - project-specific: never publish local config, real deny-lists,
+# downloaded models, or generated output.
+# ---------------------------------------------------------------------------
+
+# Local configuration (may point to machine-specific model paths)
+config/config.yaml
+
+# Real confidential deny-lists - only the .example templates are published
+lists/*.txt
+!lists/*.example.txt
+
+# Downloaded model weights (large binaries; fetch locally per README)
+models/*
+!models/.gitkeep
+
+# Generated output: anonymized files and local re-identification maps
+*.anonymized.*
+*.local-map.json
+reports/*
+!reports/.gitkeep
+
+# Python virtual environment
+.venv/

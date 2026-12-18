@@ -1,0 +1,15 @@
+# Core detection engine
+presidio-analyzer>=2.2.355
+
+# NLP backend used by Presidio for named-entity recognition
+spacy>=3.7,<3.9
+
+# Office/PDF -> Markdown conversion (local only, no cloud extras)
+markitdown[docx,xlsx,pptx,pdf]>=0.0.1a2
+
+# Config file parsing
+PyYAML>=6.0
+
+# NOTE: the spaCy language model itself is not a pip package on PyPI,
+# install it separately after these requirements:
+#   python -m spacy download en_core_web_lg

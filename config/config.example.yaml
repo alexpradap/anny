@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# anny - local configuration template
+#
+# Copy this file to config.yaml and adjust the values for your machine:
+#   cp config/config.example.yaml config/config.yaml
+#
+# config.yaml is listed in .gitignore and is NEVER committed: it may end up
+# describing where your local model lives, and that's machine-specific, not
+# project-specific.
+# ---------------------------------------------------------------------------
+
+llm:
+  # Path to a local GGUF model file served by llama.cpp.
+  # See README.md "Download a model" for where to get one.
+  model_path: "models/qwen2.5-7b-instruct-q4_k_m.gguf"
+
+  # llama-server exposes an OpenAI-compatible HTTP API. Keep it bound to
+  # 127.0.0.1 only - never 0.0.0.0 - so nothing outside this machine can
+  # reach it.
+  host: "127.0.0.1"
+  port: 8080
+  url: "http://127.0.0.1:8080/v1/chat/completions"
+
+  # Context window passed to llama-server (-c flag in start_llm_server.sh)
+  context_size: 8192
+
+nlp:
+  language: "en"
+  spacy_model: "en_core_web_lg"
+
+detection:
+  # Minimum Presidio confidence score to accept a match (0.0 - 1.0)
+  score_threshold: 0.5
+  # Folder holding clients.txt / projects.txt deny-lists (gitignored)
+  lists_dir: "lists"
+
+output:
+  reports_dir: "reports"

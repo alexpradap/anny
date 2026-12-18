@@ -1,0 +1,5 @@
+# One project / code-name per line. Lines starting with # are ignored.
+# Copy this file to projects.txt (gitignored) and fill it with your real
+# project names - never commit projects.txt itself.
+Project Phoenix
+Internal Codename Falcon

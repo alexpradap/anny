@@ -1,0 +1,5 @@
+# One client name per line. Lines starting with # are ignored.
+# Copy this file to clients.txt (gitignored) and fill it with your real
+# client names - never commit clients.txt itself.
+Example Client Ltd
+Acme Retail Inc
